@@ -94,4 +94,6 @@ section[data-testid="stSidebar"] .stButton button:hover {
 section[data-testid="stSidebar"] hr {
     border-color: #475569 !important;
 }
+
 </style>
+""", unsafe_allow_html=True)
