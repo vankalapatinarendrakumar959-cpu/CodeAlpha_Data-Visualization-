@@ -1,47 +1,31 @@
-# Business Data Visualization Dashboard
+# Bharat Business Insights — Interactive Dashboard
 
-## Project Overview
-This project visualizes monthly business performance data, including sales, profit, and customer growth, using Python.
+A Streamlit business dashboard showing monthly sales, profit, and customer growth.
 
-## Objective
-To transform raw business data into meaningful visualizations and identify business trends.
+## Features
+- Business KPI cards (sales, profit, customers, profit margin)
+- Sales trend, profit, customer growth, and sales-vs-profit charts
+- Edit table values
+- Add records
+- Delete selected rows
+- Import a CSV dataset
+- Download updated data as CSV
+- Reset to sample data
 
-## Tools and Libraries
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Jupyter Notebook / Google Colab
+## Required CSV columns
+`Month`, `Sales`, `Profit`, `Customers`
 
-## Dataset
-The sample dataset contains six months of business performance information:
-- Month
-- Sales
-- Customers
-- Profit
+## Run locally
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-## Visualizations
-1. Sales Trend — Line Chart
-2. Profit Analysis — Bar Chart
-3. Customer Growth — Bar Chart
-4. Sales vs Profit — Scatter Plot
+## Deploy
+Push `app.py` and `requirements.txt` to GitHub, then create a Streamlit Community Cloud app using:
+- Repository: your GitHub repository
+- Branch: main
+- Main file: app.py
 
-## Key Insights
-- Sales generally increase from January to June.
-- Profit rises alongside sales.
-- Customer numbers increase overall.
-- June is the best-performing month in the sample.
-- Sales and profit show a positive relationship.
-
-## How to Run
-1. Install Python.
-2. Install the libraries listed in `requirements.txt`:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Open `Data_Visualization.ipynb` in Jupyter Notebook or Google Colab.
-4. Run the notebook cells in order.
-
-## Project Output
-See `Business_Dashboard.png` for the combined visualization dashboard.
+## Important data note
+This version stores edits in Streamlit session state. Changes are temporary and each visitor has their own session copy. It does not provide a permanent shared database or user accounts. To let multiple people edit one shared dataset and keep changes after refresh/redeploy, connect a database such as Supabase and add authentication/permissions.
