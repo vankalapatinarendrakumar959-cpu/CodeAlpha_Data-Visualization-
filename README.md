@@ -1,96 +1,127 @@
-# Bharat Business Insights
+# 📊 Bharat Business Insights
 
-A Streamlit business analytics workspace with shared PostgreSQL storage, authentication, employee/admin roles, record management, file import/export and activity history.
+### Smart Business Analytics & Data Visualization Dashboard
 
-## Features
+**Bharat Business Insights** is a web-based business analytics dashboard built using Python, Streamlit, Pandas, Plotly, and Supabase. It helps users manage business data, upload CSV and Excel files, analyze performance, and visualize important business insights.
 
-- Shared business records stored in Supabase PostgreSQL
-- Email/password sign-in and employee registration
-- New registrations receive the `employee` role automatically
-- Admin and employee access; both can add, edit and delete business records
-- Admin-only complete dataset replacement and user-role management
-- Sales, profit, customer and profit-margin KPIs
-- Interactive sales, profit, customer-growth and sales-vs-profit charts
-- CSV and Excel import; CSV and Excel export
-- Database audit trail for record inserts, updates and deletes
-- Row Level Security (RLS) policies in the supplied SQL setup
+## 🌐 Live Website
 
-## 1. Create the Supabase project
+**Visit the deployed application:**
 
-1. Create a project at https://supabase.com.
-2. Open **SQL Editor** in your Supabase project.
-3. Open `supabase_setup.sql`, copy the complete contents and run it.
-4. In **Project Settings → API**, copy the Project URL and `anon` / publishable key.
-5. Do not put the `service_role` key in this application. It must remain secret and is not needed by this design.
+👉 https://b9jzvudbvhuzu7n2se35r9.streamlit.app/
 
-## 2. Configure Streamlit secrets
+You can open the website, log in, and explore the dashboard.
 
-For local development, create `.streamlit/secrets.toml`:
+## 💻 GitHub Repository
 
-```toml
-[supabase]
-url = "https://YOUR-PROJECT.supabase.co"
-anon_key = "YOUR-SUPABASE-ANON-KEY"
+**Source Code:**
+
+https://github.com/vankalapatinarendrakumar959-cpu/CodeAlpha_Data-Visualization-
+
+## 🚀 Features
+
+- User registration and login.
+- Role-based access for Admin and Employees.
+- Interactive business analytics dashboard.
+- Upload business data using CSV and Excel files.
+- Visualize sales, profit, and customer information.
+- Interactive charts and graphs.
+- Add, edit, and delete business records.
+- Export business data.
+- Activity history and record management.
+- Supabase database integration.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Streamlit | Web application framework |
+| Pandas | Data processing |
+| Plotly | Interactive data visualization |
+| Supabase | Database and authentication |
+| GitHub | Source code management |
+| Streamlit Community Cloud | Application deployment |
+
+## 📂 Project Structure
+
+```text
+Bharat-Business-Insights/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+└── .streamlit/
+    └── config.toml
 ```
 
-For Streamlit Community Cloud, open your app's **Manage app → Settings → Secrets** and add the same TOML values. Never commit `secrets.toml` to GitHub.
+*The actual repository may contain additional files.*
 
-## 3. Create the first administrator
+## ⚙️ Run the Project Locally
 
-1. Start the app and use **Create employee account** to register your own email.
-2. If Supabase email confirmation is enabled, confirm the email before signing in.
-3. In Supabase **SQL Editor**, run the following statement after replacing the email:
+### 1. Clone the repository
 
-```sql
-update public.profiles
-set role = 'admin'
-where email = 'your-email@example.com';
+```bash
+git clone https://github.com/vankalapatinarendrakumar959-cpu/CodeAlpha_Data-Visualization-.git
 ```
 
-4. Sign out and sign in again. The account will now have Admin access.
-5. Other people can register from the app. Their role is Employee by default. Admins can promote or demote other users in **User Management**.
+### 2. Open the project folder
 
-## 4. Run locally
+```bash
+cd CodeAlpha_Data-Visualization-
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
+```
+
+### 4. Configure Supabase
+
+Add your Supabase project credentials through Streamlit secrets. Do not publish secret keys in GitHub.
+
+### 5. Run the application
+
+```bash
 streamlit run app.py
 ```
 
-## 5. Deploy to Streamlit Community Cloud
+The application will open locally in your browser.
 
-1. Upload/commit `app.py`, `requirements.txt`, and `supabase_setup.sql` to your GitHub repository.
-2. Keep your existing Streamlit app connected to the same repository and main file `app.py`.
-3. Add the Supabase URL and anon key in Streamlit Cloud app Secrets.
-4. Save and allow Streamlit to redeploy.
-5. Test with an admin account and a separate employee account in another browser/private window.
+## 📤 Data Upload and Storage
 
-## Data format
+Users can upload CSV and Excel files through the dashboard.
 
-CSV and Excel imports must contain these exact columns:
+- Uploaded data is processed by the application.
+- Business records are stored in the connected Supabase database.
+- Authorized users can access the shared records according to their roles.
+- GitHub stores the application source code, not automatically the files uploaded through the live website.
 
-- `Month`
-- `Sales`
-- `Profit`
-- `Customers`
+## ☁️ Deployment
 
-Values must be non-negative. Profit must not exceed Sales.
+This project is deployed using **Streamlit Community Cloud**, connected to the GitHub repository.
 
-## Permissions
+Live application:
 
-| Capability | Admin | Employee |
-|---|---:|---:|
-| View shared dashboard and records | Yes | Yes |
-| Add, edit and delete records | Yes | Yes |
-| Import and export records | Yes | Yes |
-| Replace the complete dataset | Yes | No |
-| View all activity history | Yes | No (own activity only) |
-| Manage user roles | Yes | No |
+https://b9jzvudbvhuzu7n2se35r9.streamlit.app/
 
-## Important deployment notes
+When the application source code is updated and committed to the connected GitHub repository, Streamlit Community Cloud can automatically update the deployed application.
 
-- The app uses Supabase Auth and the public anon key; database access is controlled by Row Level Security policies.
-- Never expose the Supabase `service_role` key in source code, GitHub, or Streamlit secrets for this app.
-- The first administrator must be promoted manually in the Supabase SQL Editor.
-- This app is a starter business dashboard. Before production use with real company or customer data, configure SMTP/email confirmation, strong password policy, backups, monitoring and an appropriate privacy policy.
-- Sample records are not inserted automatically. Import a dataset or add records after setup.
+## 🔒 Security
+
+- Supabase credentials should be stored securely using Streamlit secrets.
+- Never upload passwords, API keys, or database secret keys to a public repository.
+- Access to business records should follow the application's role-based permissions.
+
+## 🎯 Project Objective
+
+The main objective of Bharat Business Insights is to simplify business data management and analysis through an interactive dashboard. It enables users to understand business performance through meaningful visualizations and organized data.
+
+## 👨‍💻 Developed With
+
+**Python | Streamlit | Pandas | Plotly | Supabase**
+
+---
+
+⭐ If you find this project useful, feel free to explore the source code and try the live application.
